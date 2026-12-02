@@ -26,3 +26,12 @@ async function request(url, notFoundText = 'Рецепт не знайдено')
 export function getRecipes() {
   return request(`${API_URL}?limit=0&select=${LIST_FIELDS}`)
 }
+
+export function getRecipeById(id) {
+  const detailUrl = `${API_URL}/${id}`
+
+  return request(
+    detailUrl,
+    `Рецепт з id ${id} не знайдено`,
+  )
+}

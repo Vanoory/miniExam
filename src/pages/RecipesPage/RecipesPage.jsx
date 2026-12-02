@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getRecipes } from '../../api/recipesApi'
 import Loader from '../../components/Loader/Loader'
 import ErrorMessage from '../../components/ErrorMessage/ErrorMessage'
+import RecipeList from '../../components/RecipeList/RecipeList'
 
 function RecipesPage() {
   const [recipes, setRecipes] = useState([])
@@ -34,7 +35,10 @@ function RecipesPage() {
       {error && <ErrorMessage text={error} />}
 
       {!loading && !error && (
-        <p className="mb-4">Знайдено рецептів: {recipes.length}</p>
+        <>
+          <p className="mb-4">Усього рецептів: {recipes.length}</p>
+          <RecipeList recipes={recipes} />
+        </>
       )}
     </>
   )

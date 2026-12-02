@@ -40,3 +40,12 @@ a {
 .page-content {
   min-height: calc(100vh - 160px);
 }
+
+.recipe-card {
+  height: 100%;
+}
+
+.recipe-card .card-image img {
+  height: 220px;
+  object-fit: cover;
+}

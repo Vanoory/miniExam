@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import './MainLayout.css'
 
 function MainLayout() {
@@ -35,6 +35,8 @@ function MainLayout() {
       <main className="container py-5 page-content">
         <Outlet />
       </main>
+
+      <ScrollRestoration />
 
       <footer className="footer py-5">
         <div className="content has-text-centered">

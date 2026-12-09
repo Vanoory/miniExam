@@ -3,6 +3,8 @@ const API_URL = 'https://dummyjson.com/recipes'
 const LIST_FIELDS =
   'name,image,cuisine,difficulty,rating,prepTimeMinutes,cookTimeMinutes'
 
+export const PAGE_SIZE = 12
+
 async function request(url, notFoundText = 'Рецепт не знайдено') {
   let response
 
@@ -23,8 +25,22 @@ async function request(url, notFoundText = 'Рецепт не знайдено')
   return response.json()
 }
 
-export function getRecipes() {
-  return request(`${API_URL}?limit=0&select=${LIST_FIELDS}`)
+export function getRecipes({ q = '', type = '', page = 1 } = {}) {
+  const params = new URLSearchParams({
+    limit: PAGE_SIZE,
+    skip: (page - 1) * PAGE_SIZE,
+    select: LIST_FIELDS,
+  })
+
+  if (q) {
+    return request(`${API_URL}/search?q=${encodeURIComponent(q)}&${params}`)
+  }
+
+  if (type) {
+    return request(`${API_URL}/meal-type/${type}?${params}`)
+  }
+
+  return request(`${API_URL}?${params}`)
 }
 
 export function getRecipeById(id) {
